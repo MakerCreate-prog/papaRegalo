@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi papá 🎁</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+/* ROSA */
+
+.rosa{
+width:160px;
+margin-bottom:20px;
+animation:flotar 4s ease-in-out infinite;
+}
+
+@keyframes flotar{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-20px)}
+}
+
+/* REGALO */
+
+.regalo{
+font-size:90px;
+cursor:pointer;
+transition:0.4s;
+}
+
+.regalo:hover{
+transform:scale(1.1);
+}
+
+/* ANIMACION ABRIR */
+
+.abrir{
+animation:abrirRegalo 1s forwards;
+}
+
+@keyframes abrirRegalo{
+0%{transform:scale(1)}
+50%{transform:scale(1.4) rotate(20deg)}
+100%{transform:scale(0);opacity:0}
+}
+
+/* TEXTO */
+
+h1{
+margin-top:20px;
+font-size:32px;
+}
+
+p{
+margin-top:10px;
+opacity:0.9;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<img src="imgs/rosaazul.png" class="rosa">
+
+<div id="regalo" class="regalo">🎁</div>
+
+<h1>Haz clic en el regalo</h1>
+<p>Tengo una sorpresa para ti papá</p>
+
+<script>
+
+const regalo=document.getElementById("regalo")
+
+regalo.onclick=()=>{
+
+regalo.classList.add("abrir")
+
+setTimeout(()=>{
+window.location.href="cumple.html"
+},900)
+
+}
+
+</script>
+
+</body>
+</html>
